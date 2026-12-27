@@ -1,4 +1,4 @@
-name: Render Manim Video
+name: Render Manim 8-Min Video
 
 on:
   push:
@@ -25,11 +25,11 @@ jobs:
       - name: Install Manim
         run: pip install manim
 
-      - name: Render Standard MP4
-        run: manim -qh --format=mp4 salary_battle.py SalaryBattle
+      - name: Render 8-Min MP4
+        run: manim -qm --fps 30 --format=mp4 salary_battle_8min.py SalaryBattle8Min
 
-      - name: Upload Videos
+      - name: Upload Video
         uses: actions/upload-artifact@v4
         with:
-          name: salary-battle-video
-          path: media/videos/salary_battle/**/*.mp4
+          name: salary-battle-8min-video
+          path: media/videos/salary_battle_8min/**/*.mp4

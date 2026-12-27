@@ -35,4 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: manim-tax-videos
-          path: media/videos/tax_graph/**/*.@(mp4|webm)
+          path: |
+            media/videos/tax_graph/**/*.mp4
+            media/videos/tax_graph/**/*.webm

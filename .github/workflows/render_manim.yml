@@ -25,16 +25,11 @@ jobs:
       - name: Install Manim
         run: pip install manim
 
-      - name: Render Transparent WebM (for HTML/CapCut overlay)
-        run: manim -qh -t --format=webm tax_graph.py TaxSavingsGraph
-
       - name: Render Standard MP4
-        run: manim -qh --format=mp4 tax_graph.py TaxSavingsGraph
+        run: manim -qh --format=mp4 salary_battle.py SalaryBattle
 
       - name: Upload Videos
         uses: actions/upload-artifact@v4
         with:
-          name: manim-tax-videos
-          path: |
-            media/videos/tax_graph/**/*.mp4
-            media/videos/tax_graph/**/*.webm
+          name: salary-battle-video
+          path: media/videos/salary_battle/**/*.mp4

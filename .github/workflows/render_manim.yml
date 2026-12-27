@@ -1,0 +1,38 @@
+name: Render Manim Video
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies for Manim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config python3-dev
+
+      - name: Install Manim
+        run: pip install manim
+
+      - name: Render Transparent WebM (for HTML/CapCut overlay)
+        run: manim -qh -t --format=webm tax_graph.py TaxSavingsGraph
+
+      - name: Render Standard MP4
+        run: manim -qh --format=mp4 tax_graph.py TaxSavingsGraph
+
+      - name: Upload Videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: manim-tax-videos
+          path: media/videos/tax_graph/**/*.@(mp4|webm)
